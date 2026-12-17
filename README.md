@@ -61,7 +61,7 @@ open amount link.
 
 ### Confirmed content already in place
 
-- **Curaçao 2026:** completed mission trip, 5 September to 7 October 2026
+- **Curaçao 2026:** completed mission trip, 25 September to 7 October 2026
 - **Next mission:** Missie 2027, in preparation (no fixed title, destination or dates yet)
 - **Founder:** Esther Macnack
 - **Board:** Chair — Roxana Stephanie Telgt · Secretary — David Anema ·

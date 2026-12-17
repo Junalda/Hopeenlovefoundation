@@ -45,7 +45,7 @@ export const donation = {
   },
 };
 
-/** Web-sized photos from the Curaçao mission, 5 Sep to 7 Oct 2026. */
+/** Web-sized photos from the Curaçao mission, 25 Sep to 7 Oct 2026. */
 export const mission2026 = {
   hero: {
     src: '/images/2026/team-cactus-1200.jpg',
