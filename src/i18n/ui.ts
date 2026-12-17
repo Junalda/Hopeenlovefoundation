@@ -246,7 +246,7 @@ export const ui = {
       give: "Doneer",
       newTab: "opent in een nieuw tabblad",
       sharedNote:
-        "De bedragen €25, €50 en €100 openen het open betaalverzoek in een nieuw tabblad. Vul daar zelf het bedrag in. Eigen links per bedrag volgen nog.",
+        "De bedragen €25, €50 en €100 openen het open betaalverzoek in een nieuw tabblad. Vul daar zelf het bedrag in. Kies een bedrag en rond je gift af via het betaalverzoek van de bank.",
       fallbackNote:
         "Het betaalverzoek is er nog niet. Deze knop brengt je naar de rekeninggegevens hieronder.",
       bankTitle: "Of maak zelf een overschrijving",
@@ -561,7 +561,7 @@ export const ui = {
       give: "Donate",
       newTab: "opens in a new tab",
       sharedNote:
-        "The €25, €50 and €100 buttons open the open amount payment request in a new tab. Enter the amount yourself. A separate link for each amount will follow.",
+        "The €25, €50 and €100 buttons open the open amount payment request in a new tab. Enter the amount yourself. Choose an amount and complete your gift through the bank payment request.",
       fallbackNote:
         "The payment request is not ready yet. This button takes you to the bank details below.",
       bankTitle: "Or make the transfer yourself",
