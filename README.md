@@ -24,7 +24,7 @@ navigation on every page.
 - All visitor-facing text lives in **`src/i18n/ui.ts`**, with a `nl` and an `en`
   block that mirror each other. Edit the text there; both languages stay in sync
   structurally.
-- Factual, language-neutral data (bank details, contact, GoFundMe link, names)
+- Factual, language-neutral data (bank details, payment request links, contact, names)
   stays in `src/config.ts` and is shared by both languages.
 - Board **roles** are translated in `ui.ts` (`leadership.roles`) and matched to
   the board members in `config.ts` by order.
@@ -42,7 +42,10 @@ Fill them in inside `src/config.ts`:
 
 | Item | Field in `src/config.ts` |
 | --- | --- |
-| Official GoFundMe campaign URL | `donation.gofundmeUrl` |
+| Payment request, €25 | `donation.paymentRequests.amount25` |
+| Payment request, €50 | `donation.paymentRequests.amount50` |
+| Payment request, €100 | `donation.paymentRequests.amount100` |
+| Payment request, open amount | `donation.paymentRequests.openAmount` |
 | Bank IBAN | `donation.bank.iban` |
 | Bank BIC / SWIFT (optional) | `donation.bank.bic` |
 | General email address | `contact.email` |
@@ -51,12 +54,15 @@ Fill them in inside `src/config.ts`:
 | Transparency documents (Policy Plan, Annual Reports, etc.) | `src/components/Transparency.astro` → add a `href` to each doc |
 
 Once a value is filled in, its section automatically switches from the
-placeholder state to the live version (e.g. the GoFundMe button activates, the
-IBAN gets a working **Copy** button, the email becomes a `mailto:` link).
+placeholder state to the live version (e.g. a fixed amount opens its own
+payment request, the IBAN gets a working **Copy** button, the email becomes
+a `mailto:` link). While a fixed amount link is empty, that button uses the
+open amount link.
 
 ### Confirmed content already in place
 
-- **Next mission:** Curaçao, **October 2026** (from the official flyer)
+- **Curaçao 2026:** completed mission trip, 5 September to 7 October 2026
+- **Next mission:** Missie 2027, in preparation (no fixed title, destination or dates yet)
 - **Founder:** Esther Macnack
 - **Board:** Chair — Roxana Stephanie Telgt · Secretary — David Anema ·
   Treasurer — Bianca Patricia Derveld-Macnack · Board Member — Conor Peter Oisin Lont

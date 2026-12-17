@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "./Nav.astro";
 import Hero from "./Hero.astro";
+import Impact2026 from "./Impact2026.astro";
 import Pillars from "./Pillars.astro";
 import Mission from "./Mission.astro";
 import About from "./About.astro";
@@ -25,13 +26,14 @@ const { lang = "nl" } = Astro.props as { lang?: Lang };
   <Nav lang={lang} />
   <main id="main">
     <Hero lang={lang} />
+    <Impact2026 lang={lang} />
+    <NextMission lang={lang} />
+    <Donate lang={lang} />
+    <Support lang={lang} />
     <Pillars lang={lang} />
     <Mission lang={lang} />
     <About lang={lang} />
     <Faith lang={lang} />
-    <NextMission lang={lang} />
-    <Donate lang={lang} />
-    <Support lang={lang} />
     <Leadership lang={lang} />
     <Media lang={lang} />
     <Transparency lang={lang} />

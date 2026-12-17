@@ -1,8 +1,9 @@
 ---
+import { mission2026 } from "../config";
 import { useTranslations, type Lang } from "../i18n/ui";
 const { lang = "nl" } = Astro.props as { lang?: Lang };
-const t = useTranslations(lang);
-const n = t.next;
+const n = useTranslations(lang).next;
+const photo = mission2026.bay;
 ---
 
 <section class="nm section" id="next-mission">
@@ -10,41 +11,46 @@ const n = t.next;
     <div class="nm__grid">
       <figure class="nm__media reveal">
         <img
-          src="/images/flyer-1100.jpg"
-          srcset="/images/flyer-700.jpg 700w, /images/flyer-1100.jpg 1100w"
-          sizes="(max-width: 900px) 92vw, 40vw"
-          width="1100"
-          height="1466"
-          alt={n.flyerAlt}
+          src={photo.src}
+          srcset={photo.srcset}
+          sizes="(max-width: 900px) 92vw, 38vw"
+          width={photo.width}
+          height={photo.height}
+          alt={n.photoAlt}
           loading="lazy"
+          decoding="async"
         />
+        <figcaption>{useTranslations(lang).impact.captions.bay}</figcaption>
       </figure>
 
       <div class="nm__body">
         <p class="eyebrow reveal">{n.eyebrow}</p>
         <h2 class="nm__title reveal" style="--reveal-delay:60ms">{n.title}</h2>
-        <p class="nm__pilot reveal" style="--reveal-delay:100ms">{n.pilot}</p>
+        <p class="nm__lead reveal" style="--reveal-delay:100ms">{n.lead}</p>
 
         <div class="nm__meta reveal" style="--reveal-delay:140ms">
           <div class="nm__meta-item">
-            <span class="nm__meta-label">{n.metaDate}</span>
-            <span class="nm__meta-value">{n.date}</span>
+            <span class="nm__meta-label">{n.metaStatus}</span>
+            <span class="nm__meta-value">{n.status}</span>
           </div>
           <div class="nm__meta-item">
-            <span class="nm__meta-label">{n.metaLocation}</span>
-            <span class="nm__meta-value">{n.location}</span>
+            <span class="nm__meta-label">{n.metaWhere}</span>
+            <span class="nm__meta-value">{n.where}</span>
           </div>
           <div class="nm__meta-item">
-            <span class="nm__meta-label">{n.metaChildren}</span>
-            <span class="nm__meta-value">{n.children}</span>
+            <span class="nm__meta-label">{n.metaWhen}</span>
+            <span class="nm__meta-value">{n.when}</span>
           </div>
         </div>
 
-        <ul class="nm__chips reveal" style="--reveal-delay:180ms">
+        <p class="nm__copy reveal" style="--reveal-delay:180ms">{n.body}</p>
+
+        <p class="nm__chips-label reveal" style="--reveal-delay:200ms">{n.chipsLabel}</p>
+        <ul class="nm__chips reveal" style="--reveal-delay:210ms">
           {n.experience.map((e) => <li class="nm__chip">{e}</li>)}
         </ul>
 
-        <div class="nm__cta reveal" style="--reveal-delay:220ms">
+        <div class="nm__cta reveal" style="--reveal-delay:240ms">
           <a href="#donate" class="btn btn--purple btn--lg">{n.support}</a>
           <a href="#donate" class="btn btn--ghost btn--lg">{n.donate}</a>
         </div>
@@ -55,49 +61,57 @@ const n = t.next;
 
 <style>
   .nm {
-    background: linear-gradient(180deg, var(--bg-soft), #ffffff);
+    background: linear-gradient(180deg, #ffffff, var(--bg-soft));
   }
   .nm__grid {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: 0.82fr 1.18fr;
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
   .nm__media {
-    position: relative;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    transform: rotate(-1.4deg);
-    transition: transform 0.5s var(--ease);
-  }
-  .nm__media:hover {
-    transform: rotate(0deg);
+    margin: 0;
   }
   .nm__media img {
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+  .nm__media figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted);
   }
 
   .nm__title {
     font-size: clamp(2.4rem, 5.5vw, 4rem);
-    margin-top: 1rem;
+    margin-top: 0.7rem;
     background: linear-gradient(100deg, var(--purple), var(--gold-700));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .nm__pilot {
+  .nm__lead {
     margin-top: 0.85rem;
     font-size: 1.15rem;
     color: var(--ink-2);
+  }
+  .nm__copy {
+    margin-top: 1.3rem;
+    color: var(--ink-2);
+    line-height: 1.65;
   }
 
   .nm__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.8rem;
+    margin-top: 1.6rem;
   }
   .nm__meta-item {
     display: flex;
@@ -108,7 +122,7 @@ const n = t.next;
     border-radius: var(--radius);
     background: #fff;
     box-shadow: var(--shadow-sm);
-    min-width: 120px;
+    min-width: 140px;
   }
   .nm__meta-label {
     font-size: 0.7rem;
@@ -118,16 +132,24 @@ const n = t.next;
     color: var(--muted);
   }
   .nm__meta-value {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 650;
     color: var(--ink);
   }
 
+  .nm__chips-label {
+    margin-top: 1.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
   .nm__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.8rem;
+    margin-top: 0.7rem;
   }
   .nm__chip {
     font-size: 0.9rem;
@@ -148,7 +170,7 @@ const n = t.next;
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
-    margin-top: 2.2rem;
+    margin-top: 1.8rem;
   }
 
   @media (max-width: 900px) {
@@ -157,7 +179,6 @@ const n = t.next;
     }
     .nm__media {
       max-width: 420px;
-      margin-inline: auto;
     }
   }
   @media (max-width: 520px) {
