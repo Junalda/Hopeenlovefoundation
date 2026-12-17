@@ -57,7 +57,7 @@ export const ui = {
       eyebrow: "Na Curaçao 2026",
       titleHtml:
         'Zij werden gezien.<br /><span class="hero__accent">Jouw gift</span> maakt <span class="hero__accent hero__accent--gold">2027</span> mogelijk.',
-      lead: "Van 5 september tot en met 7 oktober 2026 brachten donaties drie projecten tot leven: een cultuurdag met de crisisopvang en Enchellia, een evenement voor 75 kinderen en een stranddag voor 25 kinderen. Missie 2027 is in voorbereiding. Geef, dan komt je bijdrage rechtstreeks bij de stichting.",
+      lead: "Van 25 september tot 7 oktober 2026 brachten donaties drie projecten tot leven: een cultuurdag met de crisisopvang en Enchellia, een evenement voor 75 kinderen en een stranddag voor 25 kinderen. Missie 2027 is in voorbereiding. Geef, dan komt je bijdrage rechtstreeks bij de stichting.",
       donate: "Doneer nu",
       discover: "Bekijk 2026",
       scroll: "Verder",
@@ -101,7 +101,7 @@ export const ui = {
         { title: "Praktische hulp", body: "Concrete steun voor kinderen en gezinnen, van een warme maaltijd tot materiaal." },
         { title: "Persoonlijke aandacht", body: "Oprechte aandacht waarin elk kind zich gezien en gewaardeerd voelt." },
       ],
-      area: "Hope & Love Foundation wil hoop en liefde brengen aan kinderen op de Caribische eilanden, in Suriname, Zuid-Amerika en Nederland. Van 5 september tot en met 7 oktober 2026 was de eerste missie op Curaçao: een cultuurdag met de crisisopvang en Enchellia, een evenement voor 75 kinderen en een stranddag voor 25 kinderen.",
+      area: "Hope & Love Foundation wil hoop en liefde brengen aan kinderen op de Caribische eilanden, in Suriname, Zuid-Amerika en Nederland. Van 25 september tot 7 oktober 2026 was de eerste missie op Curaçao: een cultuurdag met de crisisopvang en Enchellia, een evenement voor 75 kinderen en een stranddag voor 25 kinderen.",
     },
     story: {
       eyebrow: "Ons verhaal",
@@ -135,7 +135,7 @@ export const ui = {
     impact: {
       eyebrow: "Curaçao 2026",
       title: "Wat jouw steun al heeft gedaan",
-      period: "5 september tot en met 7 oktober 2026",
+      period: "25 september tot 7 oktober 2026",
       lead: "Donaties maakten drie projecten mogelijk op Curaçao. Bij alle drie dezelfde boodschap: jij bent gezien, jij bent geliefd en jij bent waardevol.",
       message: "Jij bent gezien, jij bent geliefd en jij bent waardevol.",
       messageNote:
@@ -154,7 +154,7 @@ export const ui = {
       ],
       storyLabel: "Uit het verslag van Esther Macnack",
       story: [
-        "Van 5 september tot en met 7 oktober 2026 was ik namens de stichting op Curaçao, samen met anderen, voor kinderen die een extra stukje liefde, aandacht en bemoediging kunnen gebruiken. Wat begon met een visie, een gebed en een verlangen, mochten we daar in de praktijk brengen.",
+        "Van 25 september tot 7 oktober 2026 was ik namens de stichting op Curaçao, samen met anderen, voor kinderen die een extra stukje liefde, aandacht en bemoediging kunnen gebruiken. Wat begon met een visie, een gebed en een verlangen, mochten we daar in de praktijk brengen.",
         "Tijdens de cultuurdag was er ruimte om te luisteren, samen te lachen en elkaar te leren kennen. Even weg uit de dagelijkse omgeving, nieuwe dingen ontdekken, en gewoon kind mogen zijn.",
         "Samen met vrijwilligers stonden 75 kinderen een dag centraal. Ze mochten lachen, leren, ontdekken en bewegen, en ervaren dat er mensen zijn die om hen geven. Aan het eind sloten ouders en familie aan voor een feest met muziek, een dj, springkussens, suikerspin en slush.",
         "Op de stranddag was er plezier in het water, spel, workshops en gesprekken. De ijscoman kwam langs. Elk kind kreeg een ijsje. Het meest raakte de persoonlijke aandacht: één op één spreken, luisteren, of gewoon naast een kind zitten.",
@@ -312,7 +312,7 @@ export const ui = {
         { q: "Voor wie zet de stichting zich in?", a: "We zijn er voor kinderen en gezinnen die opgroeien in armoede, gebroken gezinnen en moeilijke omstandigheden." },
         { q: "Wat is de missie van Hope & Love Foundation?", a: "We willen elk kind laten ervaren dat het gezien, gewaardeerd en geliefd is, en zo hun identiteit, eigenwaarde en hoop versterken." },
         { q: "Hoe helpt de stichting kinderen?", a: "Door educatie, praktische hulp en persoonlijke aandacht, met workshops, sport en spel, creativiteit, een warme maaltijd en aandacht voor de band tussen ouder en kind." },
-        { q: "In welke gebieden wil de stichting actief zijn?", a: "Het werkgebied omvat de Caribische eilanden, Suriname, Zuid-Amerika en Nederland. De eerste missie vond plaats op Curaçao, van 5 september tot en met 7 oktober 2026. Missie 2027 is in voorbereiding. Bestemming en data liggen nog niet vast." },
+        { q: "In welke gebieden wil de stichting actief zijn?", a: "Het werkgebied omvat de Caribische eilanden, Suriname, Zuid-Amerika en Nederland. De eerste missie vond plaats op Curaçao, van 25 september tot 7 oktober 2026. Missie 2027 is in voorbereiding. Bestemming en data liggen nog niet vast." },
         { q: "Hoe kan ik de stichting steunen?", a: "Je kunt geven via een betaalverzoek van de bank, of zelf overmaken naar de rekening van de stichting. De knoppen op deze pagina openen het betaalverzoek. Wil je meedenken of samenwerken, neem dan contact op." },
       ],
     },
@@ -372,7 +372,7 @@ export const ui = {
       eyebrow: "After Curaçao 2026",
       titleHtml:
         'They were seen.<br /><span class="hero__accent">Your gift</span> makes <span class="hero__accent hero__accent--gold">2027</span> possible.',
-      lead: "From 5 September to 7 October 2026, donations brought three projects to life: a culture day with the crisis shelter and Enchellia, an event for 75 children and a beach day for 25 children. Mission 2027 is in preparation. Give, and your gift goes straight to the foundation.",
+      lead: "From 25 September to 7 October 2026, donations brought three projects to life: a culture day with the crisis shelter and Enchellia, an event for 75 children and a beach day for 25 children. Mission 2027 is in preparation. Give, and your gift goes straight to the foundation.",
       donate: "Donate now",
       discover: "See 2026",
       scroll: "More",
@@ -416,7 +416,7 @@ export const ui = {
         { title: "Practical help", body: "Tangible support for children and families, from a warm meal to materials." },
         { title: "Personal attention", body: "Genuine attention in which every child feels seen and valued." },
       ],
-      area: "Hope & Love Foundation wants to bring hope and love to children across the Caribbean islands, in Suriname, in South America and in the Netherlands. From 5 September to 7 October 2026 the first mission took place in Curaçao: a culture day with the crisis shelter and Enchellia, an event for 75 children and a beach day for 25 children.",
+      area: "Hope & Love Foundation wants to bring hope and love to children across the Caribbean islands, in Suriname, in South America and in the Netherlands. From 25 September to 7 October 2026 the first mission took place in Curaçao: a culture day with the crisis shelter and Enchellia, an event for 75 children and a beach day for 25 children.",
     },
     story: {
       eyebrow: "Our Story",
@@ -450,7 +450,7 @@ export const ui = {
     impact: {
       eyebrow: "Curaçao 2026",
       title: "What your support already did",
-      period: "5 September to 7 October 2026",
+      period: "25 September to 7 October 2026",
       lead: "Donations made three projects possible in Curaçao. All three carried the same message: you are seen, you are loved and you are valuable.",
       message: "You are seen, you are loved and you are valuable.",
       messageNote:
@@ -469,7 +469,7 @@ export const ui = {
       ],
       storyLabel: "From the report by Esther Macnack",
       story: [
-        "From 5 September to 7 October 2026 I was in Curaçao on behalf of the foundation, together with others, for children who can use an extra measure of love, attention and encouragement. What began as a vision, a prayer and a longing, we were able to put into practice there.",
+        "From 25 September to 7 October 2026 I was in Curaçao on behalf of the foundation, together with others, for children who can use an extra measure of love, attention and encouragement. What began as a vision, a prayer and a longing, we were able to put into practice there.",
         "On the culture day there was room to listen, to laugh together and to get to know each other. A step away from everyday surroundings, discovering new things, and simply being allowed to be a child.",
         "Together with volunteers, 75 children were at the centre of a day. They could laugh, learn, discover and move, and feel that there are people who care about them. At the end, parents and family joined a celebration with music, a DJ, bouncy castles, candyfloss and slush.",
         "On the beach day there was joy in the water, games, workshops and conversations. The ice cream seller came by. Every child had an ice cream. What moved me most was the personal attention: speaking one to one, listening, or simply sitting beside a child.",
@@ -627,7 +627,7 @@ export const ui = {
         { q: "Who does the foundation support?", a: "We are here for children and families growing up in poverty, broken families and difficult circumstances." },
         { q: "What is the mission of Hope & Love Foundation?", a: "We want every child to experience that they are seen, valued and loved, strengthening their identity, self-worth and hope." },
         { q: "How does the foundation help children?", a: "Through education, practical help and personal attention, with workshops, sports and games, creativity, a warm meal and care for the bond between parent and child." },
-        { q: "Where does the foundation aim to be active?", a: "Its area of work covers the Caribbean islands, Suriname, South America and the Netherlands. The first mission took place in Curaçao, from 5 September to 7 October 2026. Mission 2027 is in preparation. Destination and dates are not set yet." },
+        { q: "Where does the foundation aim to be active?", a: "Its area of work covers the Caribbean islands, Suriname, South America and the Netherlands. The first mission took place in Curaçao, from 25 September to 7 October 2026. Mission 2027 is in preparation. Destination and dates are not set yet." },
         { q: "How can I support the foundation?", a: "You can give through a bank payment request, or transfer the gift to the foundation's account yourself. The buttons on this page open the payment request. If you want to think along or work together, please get in touch." },
       ],
     },
