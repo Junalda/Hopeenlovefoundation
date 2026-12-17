@@ -1,0 +1,324 @@
+---
+import { mission2026, type MissionPhotoKey } from "../config";
+import { useTranslations, type Lang } from "../i18n/ui";
+import ReadMore from "./ReadMore.astro";
+
+const { lang = "nl" } = Astro.props as { lang?: Lang };
+const t = useTranslations(lang);
+const impact = t.impact;
+
+function photo(key: string) {
+  return mission2026[key as MissionPhotoKey];
+}
+function alt(key: string) {
+  return impact.alts[key as MissionPhotoKey];
+}
+function caption(key: string) {
+  return impact.captions[key as MissionPhotoKey];
+}
+
+const objectPosition: Partial<Record<MissionPhotoKey, string>> = {
+  hug: "center 32%",
+  cultureGroup: "center 40%",
+  eventHall: "center 28%",
+  eventCraft: "center 45%",
+  beachWater: "center 58%",
+  beachGames: "center 62%",
+  beachLunch: "center 50%",
+};
+---
+
+<section class="impact section" id="impact-2026" aria-labelledby="impact-title">
+  <div class="container">
+    <div class="head center">
+      <p class="eyebrow center reveal">{impact.eyebrow}</p>
+      <h2 class="section-title reveal" id="impact-title" style="--reveal-delay:60ms">
+        {impact.title}
+      </h2>
+      <p class="impact__period reveal" style="--reveal-delay:100ms">{impact.period}</p>
+      <p class="lead reveal" style="--reveal-delay:140ms">{impact.lead}</p>
+    </div>
+
+    <div class="impact__message reveal">
+      <figure class="impact__hug">
+        <img
+          src={photo("hug").src}
+          srcset={photo("hug").srcset}
+          sizes="(max-width: 800px) 92vw, 340px"
+          width={photo("hug").width}
+          height={photo("hug").height}
+          alt={alt("hug")}
+          style={`object-position: ${objectPosition.hug}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{caption("hug")}</figcaption>
+      </figure>
+      <blockquote>
+        <p>{impact.message}</p>
+        <footer>{impact.messageNote}</footer>
+      </blockquote>
+    </div>
+
+    <div class="impact__projects">
+      {
+        impact.projects.map((project, index) => (
+          <article class="project reveal">
+            <div class="project__copy">
+              <p class="project__index">0{index + 1}</p>
+              <p class="eyebrow">{project.kicker}</p>
+              <h3 class="project__title">{project.title}</h3>
+              <p class="project__partner">{project.partner}</p>
+              <p class="project__body">{project.body}</p>
+            </div>
+            <div class:list={["project__photos", { "project__photos--single": project.photos.length === 1 }]}>
+              {project.photos.map((key) => (
+                <figure>
+                  <img
+                    src={photo(key).src}
+                    srcset={photo(key).srcset}
+                    sizes={project.photos.length === 1 ? "(max-width: 800px) 92vw, 460px" : "(max-width: 640px) 92vw, 280px"}
+                    width={photo(key).width}
+                    height={photo(key).height}
+                    alt={alt(key)}
+                    style={objectPosition[key as MissionPhotoKey] ? `object-position: ${objectPosition[key as MissionPhotoKey]}` : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{caption(key)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="impact__results reveal">
+      <h3>{impact.resultsTitle}</h3>
+      <ul>
+        {impact.results.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <ReadMore more={t.common.readMore} less={t.common.readLess} collapsed={11}>
+      <div class="impact__story">
+        <p class="impact__story-label">{impact.storyLabel}</p>
+        {impact.story.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="impact__close">{impact.close}</p>
+        <p class="impact__close-ref">{impact.closeRef}</p>
+      </div>
+    </ReadMore>
+
+    <p class="impact__give reveal">
+      <a href="#donate" class="btn btn--gold btn--lg">{t.hero.donate}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .impact {
+    background:
+      linear-gradient(180deg, #fff 0%, var(--bg-soft) 18%, #fff 100%);
+  }
+  .impact__period {
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold-700);
+  }
+
+  .impact__message {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: center;
+    margin-top: clamp(2.2rem, 5vw, 3.4rem);
+    padding: clamp(1rem, 2vw, 1.4rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+  }
+  .impact__hug {
+    margin: 0;
+  }
+  .impact__hug img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+  .impact__hug figcaption,
+  .project__photos figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .impact__message blockquote {
+    margin: 0;
+  }
+  .impact__message blockquote p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .impact__message footer {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .impact__projects {
+    display: grid;
+    gap: clamp(1.4rem, 3vw, 2rem);
+    margin-top: clamp(1.8rem, 4vw, 2.8rem);
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: center;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+  }
+  .project:nth-child(even) {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .project:nth-child(even) .project__copy {
+    order: 2;
+  }
+  .project__index {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold-700);
+  }
+  .project__title {
+    margin-top: 0.45rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  }
+  .project__partner {
+    margin-top: 0.45rem;
+    font-weight: 650;
+    color: var(--purple);
+  }
+  .project__body {
+    margin-top: 0.7rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .project__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.7rem;
+  }
+  .project__photos figure {
+    margin: 0;
+  }
+  .project__photos img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .project__photos--single img {
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+  }
+
+  .impact__results {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(165deg, #fffdf7, #fff8ea);
+    border: 1px solid rgba(242, 178, 51, 0.3);
+  }
+  .impact__results h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  }
+  .impact__results ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1.4rem;
+    margin-top: 1.1rem;
+  }
+  .impact__results li {
+    position: relative;
+    padding-left: 1.15rem;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .impact__results li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .impact__story {
+    max-width: 760px;
+    margin: clamp(2rem, 4vw, 2.8rem) auto 0;
+  }
+  .impact__story-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+  .impact__story p + p {
+    margin-top: 0.9rem;
+  }
+  .impact__story p:not(.impact__story-label):not(.impact__close):not(.impact__close-ref) {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .impact__close {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .impact__close-ref {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .impact__give {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  }
+
+  @media (max-width: 860px) {
+    .impact__message,
+    .project,
+    .project:nth-child(even) {
+      grid-template-columns: 1fr;
+    }
+    .project:nth-child(even) .project__copy {
+      order: 0;
+    }
+    .impact__hug {
+      max-width: 280px;
+    }
+    .impact__results ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

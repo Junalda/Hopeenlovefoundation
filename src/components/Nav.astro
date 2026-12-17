@@ -3,8 +3,9 @@ import { useTranslations, localizedPath, type Lang } from "../i18n/ui";
 const { lang = "nl" } = Astro.props as { lang?: Lang };
 const t = useTranslations(lang);
 const links = [
-  { href: "#mission", label: t.nav.mission },
+  { href: "#impact-2026", label: t.nav.impact },
   { href: "#next-mission", label: t.nav.nextMission },
+  { href: "#about", label: t.nav.about },
   { href: "#leadership", label: t.nav.leadership },
   { href: "#media", label: t.nav.media },
 ];
@@ -21,7 +22,7 @@ const switchHref = localizedPath(otherLang, "/");
         sizes="150px"
         width="480"
         height="330"
-        alt="Hope & Love Foundation"
+        alt="Hope & Love Foundation logo"
         class="nav__logo"
         fetchpriority="high"
       />

@@ -1,8 +1,9 @@
 ---
-// Cinematic, typographic hero — brand gradient + heartbeat/heart motif.
+import { mission2026 } from "../config";
 import { useTranslations, type Lang } from "../i18n/ui";
 const { lang = "nl" } = Astro.props as { lang?: Lang };
 const t = useTranslations(lang);
+const photo = mission2026.hero;
 ---
 
 <section class="hero" id="top">
@@ -12,49 +13,40 @@ const t = useTranslations(lang);
     <div class="hero__grid"></div>
   </div>
 
-  <div class="container hero__inner">
-    <h1 class="hero__title reveal" set:html={t.hero.titleHtml} />
-
-    <p class="hero__lead lead reveal" style="--reveal-delay: 140ms">
-      {t.hero.lead}
-    </p>
-
-    <div class="hero__cta reveal" style="--reveal-delay: 220ms">
-      <a href="#donate" class="btn btn--gold btn--lg">
-        {t.hero.donate}
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.5 3.3C19.5 16.4 12 21 12 21Z" fill="currentColor"/>
-        </svg>
-      </a>
-      <a href="#mission" class="btn btn--ghost btn--lg">{t.hero.discover}</a>
+  <div class="container hero__layout">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">{t.hero.eyebrow}</p>
+      <h1 class="hero__title reveal" style="--reveal-delay: 60ms" set:html={t.hero.titleHtml} />
+      <p class="hero__lead lead reveal" style="--reveal-delay: 140ms">
+        {t.hero.lead}
+      </p>
+      <div class="hero__cta reveal" style="--reveal-delay: 220ms">
+        <a href="#donate" class="btn btn--gold btn--lg">
+          {t.hero.donate}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.5 3.3C19.5 16.4 12 21 12 21Z" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="#impact-2026" class="btn btn--ghost btn--lg">{t.hero.discover}</a>
+      </div>
     </div>
 
-    <!-- Heartbeat motif -->
-    <div class="hero__pulse reveal" style="--reveal-delay: 320ms" aria-hidden="true">
-      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="hero__pulse-svg">
-        <path
-          class="hero__pulse-line"
-          d="M0 60 H360 l26 -44 34 88 26 -70 20 40 h84
-             c40 0 40 -34 96 -34 34 0 52 22 68 44 16 -22 34 -44 68 -44 56 0 56 34 96 34 h84
-             l20 -40 26 70 34 -88 26 44 H1200"
-          fill="none"
-          stroke="url(#pulseGrad)"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <defs>
-          <linearGradient id="pulseGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#f2b233" />
-            <stop offset="0.5" stop-color="#c76a72" />
-            <stop offset="1" stop-color="#8a2b88" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+    <figure class="hero__media reveal" style="--reveal-delay: 120ms">
+      <img
+        src={photo.src}
+        srcset={photo.srcset}
+        sizes="(max-width: 800px) 92vw, 42vw"
+        width={photo.width}
+        height={photo.height}
+        alt={t.impact.alts.hero}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>{t.impact.captions.hero}</figcaption>
+    </figure>
   </div>
 
-  <a href="#pillars" class="hero__scroll" aria-label={t.hero.scroll}>
+  <a href="#impact-2026" class="hero__scroll" aria-label={t.hero.scroll}>
     <span>{t.hero.scroll}</span>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -66,8 +58,8 @@ const t = useTranslations(lang);
   .hero {
     position: relative;
     isolation: isolate;
-    padding-top: clamp(3.5rem, 8vw, 6.5rem);
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    padding-top: clamp(2.2rem, 5vw, 4.2rem);
+    padding-bottom: clamp(3.2rem, 6vw, 5rem);
     overflow: hidden;
     background: linear-gradient(180deg, #fdfbfd 0%, #fbf6fa 46%, #ffffff 100%);
   }
@@ -111,19 +103,20 @@ const t = useTranslations(lang);
     mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
   }
 
-  .hero__inner {
-    text-align: center;
-    max-width: 940px;
+  .hero__layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.6rem, 4vw, 3.5rem);
+    align-items: center;
   }
 
   .hero__title {
-    margin-top: 0;
-    font-size: clamp(2.5rem, 6.4vw, 5rem);
+    margin-top: 0.85rem;
+    font-size: clamp(2.4rem, 4.8vw, 4.4rem);
     font-weight: 680;
     letter-spacing: -0.03em;
-    line-height: 1.03;
+    line-height: 1.04;
   }
-  /* :global — these spans are injected via set:html, so scoped selectors miss them */
   .hero__title :global(.hero__accent) {
     color: var(--purple);
   }
@@ -132,49 +125,47 @@ const t = useTranslations(lang);
   }
 
   .hero__lead {
-    margin: 1.5rem auto 0;
-    max-width: 640px;
+    margin: 1.2rem 0 0;
+    max-width: 38rem;
   }
 
   .hero__cta {
-    margin-top: 2.2rem;
+    margin-top: 1.8rem;
     display: flex;
     gap: 0.85rem;
-    justify-content: center;
     flex-wrap: wrap;
   }
 
-  .hero__pulse {
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  .hero__media {
+    margin: 0;
+  }
+  .hero__media img {
     width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
   }
-  .hero__pulse-svg {
-    width: 100%;
-    height: clamp(60px, 9vw, 110px);
-    display: block;
-  }
-  .hero__pulse-line {
-    stroke-dasharray: 2600;
-    stroke-dashoffset: 2600;
-    animation: draw 2.6s var(--ease-out) 0.3s forwards;
-  }
-  @keyframes draw {
-    to {
-      stroke-dashoffset: 0;
-    }
+  .hero__media figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--muted);
   }
 
   .hero__scroll {
     position: absolute;
     left: 50%;
-    bottom: 1.2rem;
+    bottom: 1rem;
     transform: translateX(-50%);
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     gap: 0.35rem;
+    max-width: 16rem;
+    text-align: center;
     font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -184,19 +175,44 @@ const t = useTranslations(lang);
     animation: bob 2s ease-in-out infinite;
   }
   @keyframes bob {
-    0%, 100% {
-      transform: translateY(0);
-      opacity: 0.6;
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(4px); opacity: 1; }
+  }
+
+  @media (max-width: 860px) {
+    .hero__layout {
+      grid-template-columns: 1fr;
     }
-    50% {
-      transform: translateY(4px);
-      opacity: 1;
+    .hero__copy {
+      text-align: center;
+    }
+    .hero__copy .eyebrow {
+      justify-content: center;
+    }
+    .hero__lead {
+      margin-inline: auto;
+    }
+    .hero__cta {
+      justify-content: center;
+    }
+    .hero__media {
+      order: -1;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+    .hero__media figcaption {
+      text-align: center;
+    }
+    .hero__scroll {
+      display: none;
     }
   }
 
   @media (max-width: 640px) {
-    .hero__scroll {
-      display: none;
+    .hero__media img {
+      aspect-ratio: 16 / 9;
+      max-height: 210px;
+      object-position: center 42%;
     }
     .hero__cta .btn {
       width: 100%;
@@ -204,10 +220,6 @@ const t = useTranslations(lang);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__pulse-line {
-      animation: none;
-      stroke-dashoffset: 0;
-    }
     .hero__scroll svg {
       animation: none;
     }

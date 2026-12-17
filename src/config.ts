@@ -13,23 +13,105 @@ export const site = {
   name: 'Hope & Love Foundation',
   legalName: 'Stichting Hope & Love Foundation',
   slogan: 'Bringers of hope, carriers of love.',
-  url: 'https://hopeandlovefoundation.org',
+  url: 'https://www.hopelovefoundation.nl',
   kvk: '42012653', // Dutch Chamber of Commerce (KvK) registration number
+  // Founded March 2026 (exact day not supplied). Schema.org foundingDate only
+  // accepts a valid date; "2026-03" (YYYY-MM) is a supported partial date.
+  foundingDate: '2026-03',
   description:
-    'Hope & Love Foundation helps children discover their identity, build self-worth and experience hope, love and meaningful connection.',
+    'Hope & Love Foundation helps children discover their identity, their own worth, and hope, love and meaningful connection.',
 };
 
-/** Online donation — official GoFundMe campaign. */
+/**
+ * Donations go straight to the foundation's Rabobank account via betaalverzoek.
+ *
+ * `openAmount` is the live payment request: the donor types the amount.
+ * `amount25`, `amount50` and `amount100` stay empty until each amount has
+ * its own link. While a fixed amount is empty, that button uses `openAmount`.
+ * If `openAmount` is empty too, the button scrolls to the bank details below.
+ */
 export const donation = {
-  // PLACEHOLDER — replace with the official GoFundMe campaign URL.
-  // Flyer campaign: "Missie Curaçao 2026 – Hoop & Liefde in Actie".
-  gofundmeUrl: 'https://gofund.me/42303c937',
+  paymentRequests: {
+    amount25: '',
+    amount50: '',
+    amount100: '',
+    openAmount:
+      'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=o39PGyxxSbuIhd2h7g6RAQ',
+  },
   bank: {
     accountHolder: 'Stichting Hope & Love Foundation',
     iban: 'NL11 RABO 0175 3000 03',
     bic: 'RABONL2U',
   },
 };
+
+/** Web-sized photos from the Curaçao mission, 25 Sep to 7 Oct 2026. */
+export const mission2026 = {
+  hero: {
+    src: '/images/2026/team-cactus-1200.jpg',
+    srcset:
+      '/images/2026/team-cactus-720.jpg 720w, /images/2026/team-cactus-1200.jpg 1200w',
+    width: 1200,
+    height: 900,
+  },
+  bay: {
+    src: '/images/2026/team-bay-1000.jpg',
+    srcset:
+      '/images/2026/team-bay-680.jpg 680w, /images/2026/team-bay-1000.jpg 1000w',
+    width: 1000,
+    height: 1333,
+  },
+  cultureGroup: {
+    src: '/images/2026/culture-group-960.jpg',
+    srcset:
+      '/images/2026/culture-group-640.jpg 640w, /images/2026/culture-group-960.jpg 960w',
+    width: 960,
+    height: 1280,
+  },
+  eventCraft: {
+    src: '/images/2026/event-craft-960.jpg',
+    srcset:
+      '/images/2026/event-craft-640.jpg 640w, /images/2026/event-craft-960.jpg 960w',
+    width: 960,
+    height: 1280,
+  },
+  eventHall: {
+    src: '/images/2026/event-hall-880.jpg',
+    srcset:
+      '/images/2026/event-hall-600.jpg 600w, /images/2026/event-hall-880.jpg 880w',
+    width: 880,
+    height: 1565,
+  },
+  beachWater: {
+    src: '/images/2026/beach-water-880.jpg',
+    srcset:
+      '/images/2026/beach-water-600.jpg 600w, /images/2026/beach-water-880.jpg 880w',
+    width: 880,
+    height: 1565,
+  },
+  beachGames: {
+    src: '/images/2026/beach-games-960.jpg',
+    srcset:
+      '/images/2026/beach-games-640.jpg 640w, /images/2026/beach-games-960.jpg 960w',
+    width: 960,
+    height: 1280,
+  },
+  beachLunch: {
+    src: '/images/2026/beach-lunch-960.jpg',
+    srcset:
+      '/images/2026/beach-lunch-640.jpg 640w, /images/2026/beach-lunch-960.jpg 960w',
+    width: 960,
+    height: 1280,
+  },
+  hug: {
+    src: '/images/2026/hug-bus-960.jpg',
+    srcset: '/images/2026/hug-bus-640.jpg 640w, /images/2026/hug-bus-960.jpg 960w',
+    width: 960,
+    height: 1280,
+  },
+} as const;
+
+export type MissionPhotoKey = keyof typeof mission2026;
 
 /** Contact details. Leave empty to render a "coming soon" state. */
 export const contact = {

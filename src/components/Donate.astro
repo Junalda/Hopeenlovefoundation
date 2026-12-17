@@ -3,10 +3,27 @@ import { donation } from "../config";
 import { useTranslations, type Lang } from "../i18n/ui";
 const { lang = "nl" } = Astro.props as { lang?: Lang };
 const d = useTranslations(lang).donate;
-const { gofundmeUrl, bank } = donation;
-const hasGofundme = gofundmeUrl.trim().length > 0;
+const { paymentRequests, bank } = donation;
+const openUrl = paymentRequests.openAmount.trim();
 const hasIban = bank.iban.trim().length > 0;
 const hasBic = bank.bic.trim().length > 0;
+
+const buttons = [
+  { label: d.amount25, own: paymentRequests.amount25 },
+  { label: d.amount50, own: paymentRequests.amount50 },
+  { label: d.amount100, own: paymentRequests.amount100 },
+  { label: d.openAmount, own: paymentRequests.openAmount },
+].map((button) => {
+  const href = button.own.trim() || openUrl || "#donate-bank";
+  const external = href.startsWith("http");
+  return { ...button, href, external };
+});
+
+const fixedAmountsShareOpenLink =
+  [paymentRequests.amount25, paymentRequests.amount50, paymentRequests.amount100].some(
+    (url) => url.trim().length === 0
+  ) && openUrl.length > 0;
+const anyBankFallback = buttons.some((button) => !button.external);
 ---
 
 <section class="donate section" id="donate">
@@ -22,45 +39,36 @@ const hasBic = bank.bic.trim().length > 0;
     </div>
 
     <div class="donate__grid">
-      <!-- Option 1 — Online -->
       <article class="donate__card donate__card--online reveal">
-        <div class="donate__badge">{d.option} 1</div>
-        <h3 class="donate__card-title">{d.onlineTitle}</h3>
-        <p class="donate__card-copy">{d.onlineCopy}</p>
+        <h3 class="donate__card-title">{d.chooseTitle}</h3>
+        <p class="donate__card-copy">{d.chooseCopy}</p>
 
-        <ul class="donate__amounts" aria-hidden="true">
-          <li>€25</li>
-          <li>€50</li>
-          <li>€100+</li>
-        </ul>
+        <div class="donate__amounts">
+          {
+            buttons.map((button) => (
+              <a
+                class="donate__amount"
+                href={button.href}
+                target={button.external ? "_blank" : undefined}
+                rel={button.external ? "noopener" : undefined}
+                aria-label={`${d.give} ${button.label}${button.external ? `, ${d.newTab}` : ""}`}
+              >
+                {button.label}
+              </a>
+            ))
+          }
+        </div>
 
         {
-          hasGofundme ? (
-            <a
-              href={gofundmeUrl}
-              class="btn btn--gold btn--lg donate__main-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {d.gofundme}
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          ) : (
-            <div class="donate__pending">
-              <span class="btn btn--gold btn--lg donate__main-btn is-disabled" aria-disabled="true">
-                {d.gofundme}
-              </span>
-              <p class="donate__note">
-                <span class="donate__dot"></span>{d.pending}
-              </p>
-            </div>
-          )
+          fixedAmountsShareOpenLink ? (
+            <p class="donate__note">{d.sharedNote}</p>
+          ) : anyBankFallback ? (
+            <p class="donate__note">{d.fallbackNote}</p>
+          ) : null
         }
       </article>
 
-      <!-- Option 2 — Direct -->
-      <article class="donate__card donate__card--bank reveal" style="--reveal-delay:80ms">
-        <div class="donate__badge donate__badge--purple">{d.option} 2</div>
+      <article class="donate__card donate__card--bank reveal" id="donate-bank" style="--reveal-delay:80ms">
         <h3 class="donate__card-title">{d.bankTitle}</h3>
         <p class="donate__card-copy">{d.bankCopy}</p>
 
@@ -112,7 +120,7 @@ const hasBic = bank.bic.trim().length > 0;
   }
   .donate__grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1.05fr 0.95fr;
     gap: clamp(1.2rem, 2.5vw, 1.8rem);
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
@@ -132,23 +140,6 @@ const hasBic = bank.bic.trim().length > 0;
     border-color: rgba(242, 178, 51, 0.3);
   }
 
-  .donate__badge {
-    align-self: flex-start;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold-700);
-    background: rgba(242, 178, 51, 0.16);
-    padding: 0.35rem 0.7rem;
-    border-radius: 999px;
-    margin-bottom: 1.1rem;
-  }
-  .donate__badge--purple {
-    color: var(--purple);
-    background: rgba(138, 43, 136, 0.09);
-  }
-
   .donate__card-title {
     font-size: clamp(1.5rem, 3vw, 1.9rem);
   }
@@ -159,56 +150,54 @@ const hasBic = bank.bic.trim().length > 0;
   }
 
   .donate__amounts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-top: 1.4rem;
+  }
+  .donate__amount {
     display: flex;
-    gap: 0.6rem;
-    margin: 1.5rem 0;
-  }
-  .donate__amounts li {
-    flex: 1;
-    text-align: center;
-    padding: 0.7rem 0.4rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.35rem;
+    padding: 0.8rem 0.5rem;
     font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--gold-700);
+    font-size: 1.2rem;
+    text-align: center;
+    color: #3a2a06;
     background: #fff;
-    border: 1px solid rgba(242, 178, 51, 0.35);
-    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(185, 127, 20, 0.45);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
   }
-
-  .donate__main-btn {
-    width: 100%;
-    margin-top: auto;
+  .donate__amount:hover {
+    transform: translateY(-2px);
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #3a2a06;
   }
-  .btn.is-disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    box-shadow: none;
-    pointer-events: none;
+  .donate__amount:last-child {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
   }
-  .donate__pending {
-    margin-top: auto;
+  .donate__amount:last-child:hover {
+    background: var(--purple-600);
+    border-color: var(--purple-600);
+    color: #fff;
   }
 
   .donate__note {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 0.85rem;
-    font-size: 0.88rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: var(--muted);
   }
   .donate__note--muted {
     margin-top: 1.2rem;
   }
-  .donate__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    flex: none;
-  }
 
-  /* Bank detail component */
   .bank {
     margin: 1.5rem 0 0;
     border: 1px solid var(--line);
@@ -293,6 +282,9 @@ const hasBic = bank.bic.trim().length > 0;
     .bank__row {
       grid-template-columns: 1fr;
       gap: 0.35rem;
+    }
+    .donate__amount {
+      font-size: 1.05rem;
     }
   }
 </style>
